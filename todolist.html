@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Plan | LumaLibrary</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(17, 156, 211, 0.3);
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2196f3;
+        }
+        
+        input,
+        button {
+            border-radius: 8px;
+        }
+        
+        table {
+            margin-top: 20px;
+        }
+        
+        th,
+        td {
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .overlap {
+            background-color: #ffcccc !important;
+        }
+        
+        .btn-delete {
+            background-color: #ff4d4d;
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background-color: #cc0000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>📚 Smart Study Plan</h2>
+
+        <form id="taskForm" class="row g-3">
+            <div class="col-md-5">
+                <input type="text" id="taskName" class="form-control" placeholder="Task Name" required>
+            </div>
+            <div class="col-md-3">
+                <input type="time" id="startTime" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <input type="time" id="endTime" class="form-control" required>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100">Add</button>
+            </div>
+        </form>
+
+        <table class="table table-striped table-hover" id="taskTable">
+            <thead class="table-primary">
+                <tr>
+                    <th>Task</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Duration</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        const taskForm = document.getElementById('taskForm');
+        const taskTableBody = document.querySelector('#taskTable tbody');
+
+        let tasks = JSON.parse(localStorage.getItem('studyTasks')) || [];
+
+        // Convert 24-hour to 12-hour AM/PM
+        function formatAMPM(time24) {
+            let [h, m] = time24.split(':').map(Number);
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+            return `${h}:${m.toString().padStart(2,'0')} ${ampm}`;
+        }
+
+        // Calculate duration in hours and minutes
+        function calculateDuration(start, end) {
+            const [sh, sm] = start.split(':').map(Number);
+            const [eh, em] = end.split(':').map(Number);
+            let startMinutes = sh * 60 + sm;
+            let endMinutes = eh * 60 + em;
+            if (endMinutes < startMinutes) endMinutes += 24 * 60; // handle overnight
+            let durationMinutes = endMinutes - startMinutes;
+            const hours = Math.floor(durationMinutes / 60);
+            const minutes = durationMinutes % 60;
+            return `${hours}h ${minutes}m`;
+        }
+
+        // Check overlap
+        function checkOverlap(task1, task2) {
+            return (task1.startTime < task2.endTime && task2.startTime < task1.endTime);
+        }
+
+        // Display tasks in table
+        function displayTasks() {
+            taskTableBody.innerHTML = '';
+            tasks.forEach((task, index) => {
+                let hasOverlap = tasks.some((t, i) => i !== index && checkOverlap(task, t));
+                const row = document.createElement('tr');
+                if (hasOverlap) row.classList.add('overlap');
+
+                row.innerHTML = `
+            <td>${task.taskName}</td>
+            <td>${formatAMPM(task.startTime)}</td>
+            <td>${formatAMPM(task.endTime)}</td>
+            <td>${calculateDuration(task.startTime, task.endTime)}</td>
+            <td><button class="btn btn-delete" onclick="deleteTask(${index})">Delete</button></td>
+        `;
+                taskTableBody.appendChild(row);
+            });
+        }
+
+        // Add task
+        taskForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const taskName = document.getElementById('taskName').value.trim();
+            const startTime = document.getElementById('startTime').value;
+            const endTime = document.getElementById('endTime').value;
+
+            if (endTime <= startTime) {
+                alert('End time must be after start time!');
+                return;
+            }
+
+            tasks.push({
+                taskName,
+                startTime,
+                endTime
+            });
+            localStorage.setItem('studyTasks', JSON.stringify(tasks));
+            taskForm.reset();
+            displayTasks();
+        });
+
+        // Delete task
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            localStorage.setItem('studyTasks', JSON.stringify(tasks));
+            displayTasks();
+        }
+
+        // Optional: 5-min reminder
+        setInterval(() => {
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            tasks.forEach(task => {
+                const [h, m] = task.startTime.split(':').map(Number);
+                if (h * 60 + m - currentMinutes === 5) {
+                    alert(`Reminder: "${task.taskName}" starts in 5 minutes!`);
+                }
+            });
+        }, 60000);
+
+        displayTasks();
+    </script>
+</body>
+
+</html>

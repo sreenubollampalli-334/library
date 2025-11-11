@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Bookshelf | LumaLibrary</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        h2 {
+            color: #2196f3;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        #addBookBtn {
+            margin-bottom: 20px;
+        }
+        
+        .book-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .book-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .book-card-body {
+            padding: 15px;
+        }
+        
+        .book-title {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .book-author {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .book-category {
+            font-size: 12px;
+            background: #2196f3;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .book-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .book-actions button {
+            border: none;
+            border-radius: 8px;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .book-actions .edit-btn {
+            background-color: #ffc107;
+            color: #fff;
+        }
+        
+        .book-actions .edit-btn:hover {
+            background-color: #e0a800;
+        }
+        
+        .book-actions .delete-btn {
+            background-color: #dc3545;
+            color: #fff;
+        }
+        
+        .book-actions .delete-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .book-actions .fav-btn {
+            background-color: #28a745;
+            color: #fff;
+        }
+        
+        .book-actions .fav-btn:hover {
+            background-color: #218838;
+        }
+        /* ❤️ Make heart red when active */
+        
+        .fav-btn.active i {
+            color: red;
+        }
+        
+        .modal-label {
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>📚 My Personal Bookshelf</h2>
+        <button class="btn btn-primary" id="addBookBtn" data-bs-toggle="modal" data-bs-target="#bookModal"><i
+                class="fa-solid fa-plus"></i> Add Book</button>
+
+        <!-- Category Filter -->
+        <div class="mb-3">
+            <label>Filter by Category:</label>
+            <select id="filterCategory" class="form-select w-auto d-inline-block">
+                <option value="all">All</option>
+            </select>
+        </div>
+
+        <div class="row" id="bookshelf"></div>
+    </div>
+
+    <!-- Add/Edit Book Modal -->
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="bookForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalTitle">Add Book</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="bookIndex">
+                        <div class="mb-3">
+                            <label class="modal-label">Book Title</label>
+                            <input type="text" id="bookTitle" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="modal-label">Author</label>
+                            <input type="text" id="bookAuthor" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="modal-label">Category</label>
+                            <input type="text" id="bookCategory" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="modal-label">Cover Image URL</label>
+                            <input type="url" id="bookCover" class="form-control" placeholder="https://example.com/cover.jpg">
+                        </div>
+                        <div class="mb-3">
+                            <label class="modal-label">Book URL (to read online)</label>
+                            <input type="url" id="bookURL" class="form-control" placeholder="https://example.com/book.pdf">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Save Book</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let books = JSON.parse(localStorage.getItem('bookshelf')) || [];
+        const bookshelf = document.getElementById('bookshelf');
+        const filterCategory = document.getElementById('filterCategory');
+
+        function saveBooks() {
+            localStorage.setItem('bookshelf', JSON.stringify(books));
+        }
+
+        function renderBooks(filter = 'all') {
+            bookshelf.innerHTML = '';
+            const categories = new Set();
+
+            books.forEach((book, index) => {
+                categories.add(book.category);
+                if (filter !== 'all' && book.category !== filter) return;
+
+                const col = document.createElement('div');
+                col.className = 'col-md-3 mb-4';
+                col.innerHTML = `
+                    <div class="book-card">
+                        <img src="${book.cover || 'https://cdn-icons-png.flaticon.com/512/29/29302.png'}" alt="${book.title}">
+                        <div class="book-card-body">
+                            <div class="book-title">${book.title}</div>
+                            <div class="book-author">${book.author}</div>
+                            <div class="book-category">${book.category}</div>
+                            <div class="book-actions">
+                                <button class="fav-btn ${book.favorite ? 'active' : ''}" onclick="toggleFav(${index})">
+                                    <i class="fa-solid fa-heart"></i>
+                                </button>
+                                <button class="edit-btn" onclick="editBook(${index})"><i class="fa-solid fa-pen"></i></button>
+                                <button class="delete-btn" onclick="deleteBook(${index})"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                bookshelf.appendChild(col);
+            });
+
+            // Populate category filter
+            filterCategory.innerHTML = '<option value="all">All</option>';
+            categories.forEach(cat => {
+                filterCategory.innerHTML += `<option value="${cat}">${cat}</option>`;
+            });
+        }
+
+        function editBook(index) {
+            const book = books[index];
+            document.getElementById('modalTitle').textContent = 'Edit Book';
+            document.getElementById('bookIndex').value = index;
+            document.getElementById('bookTitle').value = book.title;
+            document.getElementById('bookAuthor').value = book.author;
+            document.getElementById('bookCategory').value = book.category;
+            document.getElementById('bookCover').value = book.cover;
+            document.getElementById('bookURL').value = book.url || '';
+            const modal = new bootstrap.Modal(document.getElementById('bookModal'));
+            modal.show();
+        }
+
+        function deleteBook(index) {
+            if (confirm('Are you sure you want to delete this book?')) {
+                books.splice(index, 1);
+                saveBooks();
+                renderBooks(filterCategory.value);
+            }
+        }
+
+        function toggleFav(index) {
+            books[index].favorite = !books[index].favorite;
+            saveBooks();
+            renderBooks(filterCategory.value);
+        }
+
+        document.getElementById('bookForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const index = document.getElementById('bookIndex').value;
+            const newBook = {
+                title: document.getElementById('bookTitle').value,
+                author: document.getElementById('bookAuthor').value,
+                category: document.getElementById('bookCategory').value,
+                cover: document.getElementById('bookCover').value,
+                url: document.getElementById('bookURL').value,
+                favorite: false
+            };
+
+            if (index === '') {
+                books.push(newBook);
+            } else {
+                // Keep previous favorite status
+                newBook.favorite = books[index].favorite;
+                books[index] = newBook;
+            }
+
+            saveBooks();
+            renderBooks(filterCategory.value);
+            const modal = bootstrap.Modal.getInstance(document.getElementById('bookModal'));
+            modal.hide();
+        });
+
+        filterCategory.addEventListener('change', () => renderBooks(filterCategory.value));
+
+        renderBooks();
+    </script>
+</body>
+
+</html>

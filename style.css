@@ -1,0 +1,311 @@
+/* ---------------- Body ---------------- */
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4b6cb7, #182848);
+    color: white;
+    scroll-behavior: smooth;
+}
+
+
+/* ---------------- Navbar ---------------- */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+}
+
+.menu-left {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-left li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.menu-left li a:hover {
+    color: #d4af37;
+    text-shadow: 0 0 5px #d4af37;
+}
+
+.menu-right .btn {
+    border: none;
+    padding: 8px 20px;
+    margin-left: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    color: white;
+}
+
+.menu-right .login {
+    background: #4b6cb7;
+}
+
+.menu-right .signup {
+    background: #182848;
+}
+
+.menu-right .btn:hover {
+    filter: brightness(1.2);
+}
+
+
+/* ---------------- Sections ---------------- */
+
+section {
+    display: none;
+    padding: 40px 20px;
+}
+
+section:target {
+    display: block;
+}
+
+#home {
+    display: block;
+}
+
+
+/* ---------------- Header ---------------- */
+
+#header {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #4b6cb7, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+#header:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 20px #d4af37, 0 0 30px #4b6cb7;
+}
+
+
+/* ---------------- Search ---------------- */
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+#search {
+    width: 400px;
+    height: 45px;
+    padding: 0 15px;
+    border-radius: 12px 0 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+}
+
+#search:focus {
+    border: 1px solid #4b6cb7;
+    box-shadow: 0 0 15px rgba(75, 108, 183, 0.5);
+}
+
+#search-btn {
+    height: 45px;
+    padding: 0 20px;
+    border: none;
+    background: #4b6cb7;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 0 12px 12px 0;
+    transition: 0.3s;
+}
+
+#search-btn:hover {
+    background: #182848;
+}
+
+
+/* ---------------- Cards ---------------- */
+
+.card-container {
+    display: flex;
+    justify-content: flex-start;
+    /* left aligned */
+    align-items: flex-start;
+    gap: 40px;
+    margin: 50px auto;
+    padding-left: 80px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 18em;
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background-size: cover;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.premium-bg {
+    background: linear-gradient(135deg, #4b0082, #6a0dad);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.3em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+
+/* ---------------- Buttons ---------------- */
+
+.btn-outline-light {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #000;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.7);
+    transform: translateY(-3px);
+}
+
+
+/* ---------------- Contact Section ---------------- */
+
+.contact-section {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.contact-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #4b6cb7;
+}
+
+.contact-section ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.contact-section ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 8px 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-section ul li a i {
+    font-size: 18px;
+}
+
+.contact-section ul li a:hover {
+    background: #4b6cb7;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ---------------- Responsive ---------------- */
+
+@media(max-width:768px) {
+    .menu-left {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .search-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    #search {
+        width: 80%;
+    }
+    .card-container {
+        padding-left: 20px;
+        justify-content: center;
+    }
+}
+
+
+/* ---------------- Card Fade-In Animation ---------------- */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

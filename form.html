@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORMS DEMO</title>
+</head>
+
+<body>
+
+    <table border="black">
+        <caption>student information</caption>
+        <form action="/server">
+            <tr>
+                <td> <label for="user">userName:</label></td>
+                <td> <input type="text" placeholder="enter username " id="user" /></td>
+            </tr>
+            <tr>
+                <td><label for="pass">password:</label></td>
+                <td><input type="password" placeholder="choose strong password" id="" pass/></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="branch">choose ur branch</label>
+                </td>
+                <td>
+                    <select id="branch">
+            <option value="">CSE</option>
+            <option value="">ECE</option>
+            <option value="">EEE</option>
+            <option value="">MME</option>
+            <option value="">MECH</option>
+        </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="rad"> choose ur gender:</label>
+
+                </td>
+                <td>
+                    <input type="radio" id="rad"> male<br>
+                    <input type="radio" id="rad" />female<br>
+                    <input type="radio" id="rad" /> others<br>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="hobby"> choose ur hobbies:</label>
+                </td>
+                <td>
+                    <input type="checkbox" />reading books<br>
+                    <input type="checkbox" />gym<br>
+                    <input type="checkbox" /> gaming<br>
+                    <input type="checkbox" />learning new skills<br>
+                    <input type="checkbox" />exploring....
+                </td>
+            </tr>
+
+            <td>
+                <button>submit</button>
+            </td>
+
+
+        </form>
+    </table>
+
+    <form action="www.google.com">
+        <div>
+            <label>username:</label>
+            <input type="text" placeholder="enter username" />
+
+        </div>
+        <div>
+            <label>password:</label>
+            <input type="password" placeholder="choose strong password" />
+
+        </div>
+        <button style="background-color:rgb(0, 102, 255);color:rgb(229, 255, 0)">
+    login
+</button>
+    </form>
+
+
+</body>
+
+</html>

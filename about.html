@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me & Luma Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #f0f8ff, #e6f7ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .about-section {
+            background-color: #ffffff;
+            max-width: 800px;
+            width: 90%;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            line-height: 1.6;
+            color: #333;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        h2,
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #4CAF50;
+            font-size: 28px;
+        }
+        
+        h1 {
+            color: #2196F3;
+            font-size: 24px;
+            margin-top: 30px;
+        }
+        
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: #ff5722;
+            font-weight: 500;
+        }
+        /* Contact section */
+        
+        .contact {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .contact a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 15px;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #fff;
+            background-color: #4CAF50;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            font-weight: 500;
+        }
+        
+        .contact a:hover {
+            background-color: #45a049;
+        }
+        
+        .contact i {
+            margin-right: 8px;
+        }
+        /* Hover effect for card */
+        
+        .about-section:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .about-section {
+                padding: 20px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="about-section">
+        <h2>About Luma Library</span>
+        </h2>
+        <p>
+            Luma Library – a “Library of Light” – is a vibrant space designed to enlighten minds and inspire creativity. Its bright and playful environment encourages learning, imagination, and exploration. Whether through books, workshops, or interactive spaces,
+            Luma Library serves as a beacon of knowledge, welcoming everyone to discover, learn, and grow in a world of ideas and innovation.
+        </p>
+        <h1>About Me</span>
+        </h1>
+        <p>
+            I am <span class="highlight">Sreenu Bollampalli</span>, a software enthusiast skilled in Java, Python, C, SQL, HTML, CSS, JavaScript, Bootstrap, and Data Structures & Algorithms (DSA). I enjoy solving coding challenges, building interactive
+            projects, and learning new technologies to create efficient and user-friendly software solutions.
+        </p>
+
+        <div class="contact">
+            <h2>Contact Me</h2>
+            <a href="sreenubollampalli220.com" target="_blank">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+            <a href="www.linkedin.com/in/sreenu-bollampalli-a62a12344" target="_blank">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>
